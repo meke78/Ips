@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Master IPS Kelas 9 - Edisi Ultimate (Super Lengkap)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .content-body { font-family: 'Merriweather', serif; line-height: 1.8; color: #334155; }
+        .sidebar-scroll::-webkit-scrollbar { width: 6px; }
+        .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 10px; }
+        
+        /* Custom highlight for important exam terms */
+        .exam-highlight { background-color: #fef08a; padding: 2px 6px; border-radius: 4px; font-weight: 700; color: #854d0e; font-family: 'Plus Jakarta Sans', sans-serif; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .keyword { color: #2563eb; font-weight: 700; }
+        
+        .chapter-card { transition: all 0.3s ease; }
+        .chapter-card:hover { transform: translateY(-2px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 40px;
+            bottom: 0;
+            width: 3px;
+            background-color: #cbd5e1;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-800">
+
+    <!-- Mobile Header -->
+    <div class="lg:hidden fixed top-0 w-full bg-slate-900 text-white z-50 flex justify-between items-center p-4 shadow-xl">
+        <div class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-blue-400"></i>
+            <h1 class="font-bold text-lg">Master IPS 9 Ultimate</h1>
+        </div>
+        <button id="mobileMenuBtn" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="bg-slate-900 text-slate-300 w-80 h-full flex-shrink-0 shadow-2xl fixed lg:static z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col pt-16 lg:pt-0">
+        <div class="p-6 border-b border-slate-800 hidden lg:block bg-slate-950">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="p-2 bg-yellow-500 rounded-lg shadow-lg shadow-yellow-900/50">
+                    <i data-lucide="crown" class="w-6 h-6 text-slate-900"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold text-white tracking-tight">Diktat IPS</h1>
+            </div>
+            <p class="text-yellow-400 text-sm font-bold">Edisi Ensiklopedia - Super Lengkap</p>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto sidebar-scroll p-4 space-y-1.5 text-sm font-medium">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3 ml-2 mt-2">Daftar Isi Materi</div>
+            <a href="#bab1" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group active">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">1</span> Kolonialisme & Imperialisme
+            </a>
+            <a href="#bab2" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">2</span> Literasi Finansial
+            </a>
+            <a href="#bab3" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">3</span> Sejarah Pemerintahan RI
+            </a>
+            <a href="#bab4" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">4</span> Kekayaan SDA Indonesia
+            </a>
+            <a href="#bab5" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">5</span> Karakteristik Negara Maju
+            </a>
+            <a href="#bab6" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">6</span> Konflik & Integrasi Sosial
+            </a>
+            <a href="#bab7" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">7</span> Letak Geografis Indonesia
+            </a>
+            <a href="#bab8" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">8</span> Uraian Lengkap 17 SDGs
+            </a>
+            <a href="#bab9" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">9</span> Globalisasi
+            </a>
+            <a href="#bab10" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">10</span> Kualitas SDM & IPM
+            </a>
+            <a href="#bab11" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">11</span> Lembaga Sosial & Peran
+            </a>
+            <a href="#bab12" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">12</span> Modernisasi Pendidikan
+            </a>
+            <a href="#bab13" class="nav-link flex items-center p-3 rounded-xl hover:bg-slate-800 hover:text-white transition-all group">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center mr-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">13</span> Kerjasama Antarnegara
+            </a>
+            <div class="h-20"></div>
+        </nav>
+    </aside>
+
+    <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-30 hidden lg:hidden transition-opacity opacity-0"></div>
+
+    <main class="flex-1 h-full overflow-y-auto scroll-smooth pt-16 lg:pt-0 relative bg-[#f1f5f9]">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-br from-slate-900 via-indigo-900 to-blue-900 text-white py-24 px-6 lg:px-16 border-b-[12px] border-yellow-500 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 2px, transparent 2px); background-size: 30px 30px;"></div>
+            
+            <div class="max-w-5xl mx-auto relative z-10">
+                <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-yellow-500/20 backdrop-blur-md border border-yellow-400/50 text-yellow-300 font-black text-sm mb-6 shadow-lg shadow-yellow-500/20">
+                    <i data-lucide="flame" class="w-5 h-5 text-yellow-500 fill-current"></i> MATERI KUPAS TUNTAS (SESUAI KISI-KISI 45 SOAL)
+                </div>
+                <h1 class="text-4xl lg:text-6xl font-black mb-6 leading-tight tracking-tight">
+                    Ensiklopedia <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-500">IPS Terpadu</span><br>Asesmen Madrasah
+                </h1>
+                <p class="text-lg lg:text-xl text-blue-100 max-w-3xl leading-relaxed opacity-90 font-medium">
+                    Dari runtuhnya Orde Lama hingga detail 17 poin SDGs. Semua materi dibongkar sedetail-detailnya agar kamu siap menghadapi variasi soal HOTS (High Order Thinking Skills).
+                </p>
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto p-4 sm:p-6 lg:p-12 space-y-24 pb-32">
+
+            <!-- BAB 1: KOLONIALISME -->
+            <section id="bab1" class="scroll-mt-12">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 text-white flex items-center justify-center text-3xl font-black shadow-lg shadow-blue-600/30">1</div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900">Kolonialisme & Imperialisme Bangsa Barat</h2>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-full text-xs font-bold text-slate-600 flex items-center gap-1 shadow-sm"><i data-lucide="target" class="w-3 h-3 text-red-500"></i> Target Soal: 1, 3, 4, 6, 8, 12, 26, 27</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 lg:p-10 shadow-lg border border-slate-200 chapter-card content-body">
+                    <p class="mb-6">Semua berawal pada tahun 1453 ketika Konstantinopel jatuh ke tangan Turki Utsmani. Jalur perdagangan rempah ke Eropa terputus. Akibatnya, bangsa Eropa (Portugis, Spanyol, Belanda) terpaksa mengarungi samudra mencari "Dunia Baru" penghasil rempah-rempah.</p>
+
+                    <h3 class="text-2xl font-bold font-sans text-slate-800 mb-4 border-b pb-2">Tujuan Utama (Semboyan 3G)</h3>
+                    <ul class="space-y-4 mb-8">
+                        <li class="bg-yellow-50 p-4 rounded-xl border border-yellow-200">
+                            <strong class="text-yellow-800 text-lg flex items-center gap-2"><i data-lucide="coins" class="w-5 h-5"></i> GOLD (Kekayaan)</strong>
+                            <p class="text-sm text-slate-700 mt-1">Mencari kekayaan materi, khususnya <strong>rempah-rempah</strong> (cengkeh, pala, lada). Di Eropa yang beriklim dingin, rempah-rempah harganya setara emas karena sangat dibutuhkan untuk menghangatkan tubuh dan <strong>mengawetkan daging</strong> sebelum adanya kulkas.</p>
+                        </li>
+                        <li class="bg-red-50 p-4 rounded-xl border border-red-200">
+                            <strong class="text-red-800 text-lg flex items-center gap-2"><i data-lucide="sword" class="w-5 h-5"></i> GLORY (Kejayaan)</strong>
+                            <p class="text-sm text-slate-700 mt-1">Ambisi politik untuk memperluas wilayah jajahan. Negara Eropa merasa semakin banyak tanah jajahan yang mereka kuasai di Asia/Afrika, semakin disegani dan berkuasa negara tersebut di mata dunia internasional.</p>
+                        </li>
+                        <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                            <strong class="text-blue-800 text-lg flex items-center gap-2"><i data-lucide="cross" class="w-5 h-5"></i> GOSPEL (Penyebaran Agama)</strong>
+                            <p class="text-sm text-slate-700 mt-1">Misi suci dari gereja untuk menyebarkan ajaran agama Nasrani (Kristen dan Katolik) kepada penduduk asli di daerah yang mereka datangi/jajah.</p>
+                        </li>
+                    </ul>
+
+                    <div class="grid md:grid-cols-2 gap-8 font-sans">
+                        <div>
+                            <h3 class="text-xl font-bold text-red-700 mb-3"><i data-lucide="trending-down" class="inline w-5 h-5 mr-1"></i> Dampak Negatif (Penderitaan)</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+                                <li><strong>Ekonomi Hancur:</strong> Monopoli perdagangan oleh VOC membuat pedagang lokal mati kutu. Penerapan <span class="exam-highlight">Cultuurstelsel (Tanam Paksa)</span> oleh Gubernur Van den Bosch memaksa petani menanam tanaman ekspor (kopi/tebu) tanpa dibayar layak, memicu kelaparan massal (seperti di Demak dan Grobogan).</li>
+                                <li><strong>Politik:</strong> Kerajaan-kerajaan nusantara kehilangan kedaulatan karena diadu domba lewat taktik <span class="exam-highlight">Devide et Impera</span>.</li>
+                                <li><strong>Sosial:</strong> Adanya diskriminasi rasial yang ketat. Pribumi ditempatkan di kasta paling bawah (Inlander), di bawah orang Eropa dan Timur Asing (Tionghoa/Arab). Adanya <strong>Kerja Rodi</strong> (Daendels) membangun Jalan Raya Pos Anyer-Panarukan yang memakan banyak korban jiwa.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-emerald-700 mb-3"><i data-lucide="trending-up" class="inline w-5 h-5 mr-1"></i> Dampak Positif (Sisi Terang)</h3>
+                            <p class="text-sm text-slate-700 mb-2">Perubahan positif mulai terjadi setelah dikeluarkannya <strong>Politik Etis (Balas Budi) pada tahun 1901</strong> yang digagas Conrad Theodor van Deventer, meliputi Edukasi, Irigasi, dan Emigrasi.</p>
+                            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+                                <li><strong>Pendidikan (Edukasi):</strong> Ini dampak positif paling krusial! Dibangunnya sekolah-sekolah modern (HIS, MULO, STOVIA) melahirkan <strong>Golongan Terpelajar / Kaum Intelektual</strong> (seperti Soetomo, Ki Hajar Dewantara). Merekalah yang kelak memelopori Pergerakan Nasional untuk merdeka.</li>
+                                <li><strong>Infrastruktur & Irigasi:</strong> Dibangunnya ribuan kilometer rel kereta api, jalan raya, bendungan, dan sistem irigasi modern yang masih dipakai pengairan sawah sampai sekarang.</li>
+                                <li><strong>Ekonomi Modern:</strong> Rakyat Indonesia mulai mengenal sistem ekonomi uang, perbankan, dan cara menanam komoditas ekspor standar internasional (karet, teh, kopi).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAB 2: LITERASI FINANSIAL -->
+            <section id="bab2" class="scroll-mt-12">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 text-white flex items-center justify-center text-3xl font-black shadow-lg shadow-teal-600/30">2</div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900">Literasi Finansial di Kehidupan Sehari-hari</h2>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-full text-xs font-bold text-slate-600 flex items-center gap-1 shadow-sm"><i data-lucide="target" class="w-3 h-3 text-red-500"></i> Target Soal: 2</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-200 chapter-card content-body">
+                    <p class="mb-6"><strong>Literasi Finansial</strong> bukan berarti ahli matematika, tapi <em>kecakapan dan kebijaksanaan dalam mengelola uang yang dimiliki agar hidup tidak sengsara di masa depan.</em> Orang yang melek finansial tidak akan mudah tertipu pinjol ilegal atau investasi bodong.</p>
+
+                    <div class="grid md:grid-cols-2 gap-6 font-sans">
+                        <div class="border border-slate-200 p-5 rounded-2xl bg-slate-50">
+                            <h4 class="font-bold text-blue-700 mb-2 flex items-center gap-2"><i data-lucide="scale"></i> Membedakan Needs (Kebutuhan) vs Wants (Keinginan)</h4>
+                            <p class="text-sm text-slate-600 mb-3">Ini adalah dasar utama. <strong>Kebutuhan</strong> bersifat wajib, mutlak, dan mengganggu hidup jika tidak dipenuhi (Makan, ongkos angkot, buku pelajaran, seragam). <strong>Keinginan</strong> didorong oleh nafsu/gengsi dan bisa ditunda (Beli skin Mobile Legends, sepatu *branded* padahal yang lama masih bagus, jajan boba tiap hari).</p>
+                        </div>
+                        
+                        <div class="border border-slate-200 p-5 rounded-2xl bg-slate-50">
+                            <h4 class="font-bold text-emerald-700 mb-2 flex items-center gap-2"><i data-lucide="pie-chart"></i> Budgeting (Membuat Anggaran)</h4>
+                            <p class="text-sm text-slate-600 mb-3">Seni membagi pos pengeluaran. Contoh: Dapat uang saku Rp20.000. Orang yang literat akan membaginya: Rp10.000 untuk jajan, Rp5.000 untuk tabungan wajib, Rp5.000 untuk dana darurat/tugas sekolah. Ia terhindar dari penyakit "Besar pasak daripada tiang" (pengeluaran lebih besar dari pendapatan).</p>
+                        </div>
+
+                        <div class="border border-slate-200 p-5 rounded-2xl bg-slate-50">
+                            <h4 class="font-bold text-purple-700 mb-2 flex items-center gap-2"><i data-lucide="piggy-bank"></i> Kebiasaan Menabung yang Benar (Saving)</h4>
+                            <p class="text-sm text-slate-600 mb-3">Aturan emasnya adalah: <strong>"Sisihkan uang tabungan DI AWAL saat baru menerima uang, BUKAN menabung uang sisa di akhir hari."</strong> Jika menunggu sisa, seringkali uang akan habis tanpa sisa.</p>
+                        </div>
+
+                        <div class="border border-slate-200 p-5 rounded-2xl bg-slate-50">
+                            <h4 class="font-bold text-rose-700 mb-2 flex items-center gap-2"><i data-lucide="shield-alert"></i> Waspada Utang Konsumtif & Keamanan Digital</h4>
+                            <p class="text-sm text-slate-600 mb-3">Menahan diri untuk tidak meminjam uang (atau memakai <em>PayLater</em>) untuk hal yang nilainya turun seperti baju atau makanan mewah. Selain itu, paham menjaga keamanan PIN, Password m-banking, dan tidak memberikan kode OTP ke penipu.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAB 3: SEJARAH PEMERINTAHAN (SUPER DETAIL) -->
+            <section id="bab3" class="scroll-mt-12">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-600 to-red-800 text-white flex items-center justify-center text-3xl font-black shadow-lg shadow-red-600/30">3</div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900">Sejarah Lengkap Pemerintahan RI</h2>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-full text-xs font-bold text-slate-600 flex items-center gap-1 shadow-sm"><i data-lucide="target" class="w-3 h-3 text-red-500"></i> Target Soal: 5, 7, 11, 18, 19, 20</span>
+                            <span class="px-3 py-1 bg-red-100 border border-red-200 rounded-full text-xs font-bold text-red-700">Materi Paling Sering Diuji!</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200 chapter-card relative">
+                    <div class="bg-slate-50 p-8 border-b border-slate-200">
+                        <p class="text-slate-700 font-sans leading-relaxed text-lg">Sejak merdeka, Indonesia ibarat rumah yang berkali-kali ganti pondasi untuk mencari format yang paling pas. Mari kita bedah tuntas pergantian rezim, tokohnya, pembangunannya, hingga mengapa suatu orde bisa runtuh secara dramatis.</p>
+                    </div>
+
+                    <div class="relative timeline-line">
+                        
+                        <!-- 1. AWAL KEMERDEKAAN -->
+                        <div class="p-8 lg:p-10 border-b border-slate-100 relative z-10 pl-16">
+                            <div class="absolute left-[21px] top-10 w-4 h-4 rounded-full bg-slate-400 border-4 border-white shadow-md"></div>
+                            <h3 class="text-2xl font-black font-sans text-slate-800 mb-2">1. Masa Awal Kemerdekaan (1945 - 1950)</h3>
+                            <div class="content-body text-sm space-y-4">
+                                <p><strong>Fokus Utama: Mempertahankan Nyawa Negara!</strong> Belanda membonceng pasukan Sekutu/NICA ingin menjajah kembali. Terjadi Agresi Militer I dan II.</p>
+                                <p><strong>Sistem Darurat:</strong> Awalnya berbentuk <em>Presidensial</em> (Soekarno memegang kuasa penuh eksekutif). Namun, pada November 1945 diubah menjadi <em>Parlementer</em> (Pemerintahan dipimpin oleh <span class="keyword">Perdana Menteri</span> Sutan Sjahrir, Soekarno hanya simbol Kepala Negara). Kenapa diubah? Agar negara Barat (yang mayoritas parlementer) bersimpati dan mengakui kemerdekaan kita, bukan menganggap RI sebagai negara buatan fasis Jepang.</p>
+                                <div class="bg-slate-100 p-4 rounded-xl border-l-4 border-slate-400 mt-2">
+                                    <strong class="text-slate-800">Tragedi RIS (1949):</strong> Lewat perundingan KMB (Konferensi Meja Bundar), bentuk negara terpaksa diubah menjadi serikat/federal bernama <strong>Republik Indonesia Serikat (RIS)</strong>. Ini taktik licik Belanda (Van Mook) agar Indonesia mudah dipecah-belah menjadi negara-negara bagian kecil (negara boneka). Syukurlah rakyat menolak, dan pada Agustus 1950 kita resmi membubarkan RIS dan kembali menjadi NKRI.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. DEMOKRASI LIBERAL -->
+                        <div class="p-8 lg:p-10 border-b border-slate-100 relative z-10 pl-16 bg-orange-50/30">
+                            <div class="absolute left-[21px] top-10 w-4 h-4 rounded-full bg-orange-500 border-4 border-white shadow-md"></div>
+                            <h3 class="text-2xl font-black font-sans text-slate-800 mb-2">2. Demokrasi Liberal / Parlementer (1950 - 1959)</h3>
+                            <div class="content-body text-sm space-y-4">
+                                <p><strong>Sistem Pemerintahan:</strong> Menggunakan UUDS 1950. Kekuasaan penuh ada di tangan parlemen (DPR) dan banyak sekali partai politik (Sistem Multipartai: PNI, Masyumi, NU, PKI).</p>
+                                <p><strong>Apa yang Terjadi? (Kekacauan Politik):</strong> Periode ini disebut masa <em>"Kabinet Jatuh Bangun"</em>. Kabinet (pemerintahan) berganti sampai <strong>7 kali dalam 9 tahun</strong> (Kabinet Natsir, Sukiman, Wilopo, Ali I, Burhanuddin, Ali II, Djuanda). Mengapa? Karena jika partai oposisi tidak suka dengan kebijakan Perdana Menteri, mereka tinggal menggalang suara di DPR untuk mengeluarkan <span class="exam-highlight">Mosi Tidak Percaya</span>, dan kabinet itu langsung bubar saat itu juga. Akibatnya? Program pembangunan ekonomi tidak pernah jalan karena menterinya ganti terus!</p>
+                                <p><strong>Pencapaian:</strong> Sukses menyelenggarakan <strong>Pemilu Pertama 1955</strong> yang paling demokratis untuk memilih anggota DPR dan Dewan Konstituante (tugasnya membuat UUD baru pengganti UUDS 1950).</p>
+                                <div class="bg-orange-100 p-4 rounded-xl border-l-4 border-orange-500 mt-2">
+                                    <strong class="text-orange-900">Kenapa Berakhir?</strong> Dewan Konstituante gagal total merumuskan UUD baru. Mereka berdebat tak berkesudahan selama bertahun-tahun soal dasar negara (Islam vs Pancasila). Negara terancam bubar karena tidak punya hukum dasar yang pasti dan banyak pemberontakan daerah (PRRI/Permesta). Kondisi genting ini memaksa Soekarno mengambil alih paksa.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. DEMOKRASI TERPIMPIN (ORDE LAMA) -->
+                        <div class="p-8 lg:p-10 border-b border-slate-100 relative z-10 pl-16 bg-red-50/30">
+                            <div class="absolute left-[21px] top-10 w-4 h-4 rounded-full bg-red-600 border-4 border-white shadow-md"></div>
+                            <h3 class="text-2xl font-black font-sans text-slate-800 mb-2">3. Demokrasi Terpimpin / Orde Lama (1959 - 1965)</h3>
+                            <div class="content-body text-sm space-y-4">
+                                <p><strong>Awal Mula:</strong> Tanggal 5 Juli 1959, Presiden Soekarno mengeluarkan <span class="exam-highlight">Dekrit Presiden 5 Juli 1959</span>. Isinya: 1) Bubarkan Konstituante, 2) Kembali ke UUD 1945, 3) Bentuk MPRS & DPAS. Ini menandai lahirnya Demokrasi Terpimpin.</p>
+                                
+                                <p><strong>Karakteristik & Kebijakan (Pemusatan Kekuasaan):</strong></p>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><strong>Sentralistik Mutlak:</strong> "Terpimpin" artinya terpimpin oleh hikmat kebijaksanaan, namun praktiknya ditafsirkan terpimpin mutlak oleh Presiden Soekarno.</li>
+                                    <li><strong>Ideologi NASAKOM:</strong> Soekarno memaksakan faham Nasionalis, Agama, dan Komunis untuk bersatu. Keputusan fatal ini membuat PKI (Partai Komunis Indonesia) masuk ke lingkaran kekuasaan tertinggi negara.</li>
+                                    <li><strong>Penyimpangan Hukum:</strong> Terjadi pelanggaran UUD. Soekarno diangkat oleh MPRS menjadi <strong>Presiden Seumur Hidup</strong>. Presiden juga berani membubarkan DPR hasil Pemilu 1955 hanya karena DPR menolak RUU Anggaran yang diajukan presiden.</li>
+                                    <li><strong>Pembangunan Mercusuar (Politik Etalase):</strong> Soekarno ingin menunjukkan kehebatan Indonesia di mata dunia. Ia menghabiskan kas negara untuk proyek raksasa: <strong>Membangun Monas, Stadion Gelora Bung Karno (GBK), Masjid Istiqlal, Hotel Indonesia, dan Jembatan Semanggi</strong> (persiapan Asian Games 1962 dan GANEFO).</li>
+                                </ul>
+
+                                <p><strong>Kondisi Ekonomi Hancur:</strong> Akibat uang negara dihamburkan untuk politik konfrontasi (Ganyang Malaysia) dan proyek mercusuar, negara bangkrut. Terjadi <strong>Hiperinflasi mencapai 600%</strong>. Harga beras melonjak tak masuk akal, rakyat harus antre berjam-jam hanya untuk mendapat minyak tanah dan beras.</p>
+
+                                <div class="bg-red-100 p-4 rounded-xl border-l-4 border-red-600 mt-4 shadow-sm">
+                                    <strong class="text-red-900 block mb-1">Akhir Orde Lama (Runtuhnya Soekarno):</strong>
+                                    Tragedi berdarah <strong>G30S/PKI (30 September 1965)</strong> meletus. Penculikan dan pembunuhan para jenderal Angkatan Darat membuat marah seluruh rakyat. Mahasiswa turun ke jalan menyuarakan <strong>Tritura (Tiga Tuntutan Rakyat)</strong>: 1. Bubarkan PKI, 2. Bersihkan kabinet dari unsur PKI, 3. Turunkan harga sembako.
+                                    <br><br>
+                                    Kondisi negara sangat chaos (kacau). Untuk mengembalikan keamanan, Soekarno mengeluarkan <strong>Supersemar (Surat Perintah Sebelas Maret 1966)</strong> yang memberikan mandat penuh kepada Letjen Soeharto untuk memulihkan keamanan. Tanpa disangka, Supersemar inilah yang menjadi senjata Soeharto untuk membubarkan PKI dan perlahan mengambil alih tampuk kekuasaan Presiden dari Soekarno.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. MASA ORDE BARU -->
+                        <div class="p-8 lg:p-10 border-b border-slate-100 relative z-10 pl-16 bg-green-50/30">
+                            <div class="absolute left-[21px] top-10 w-4 h-4 rounded-full bg-green-600 border-4 border-white shadow-md"></div>
+                            <h3 class="text-2xl font-black font-sans text-slate-800 mb-2">4. Masa Orde Baru (1966 - 1998)</h3>
+                            <div class="content-body text-sm space-y-4">
+                                <p><strong>Pemimpin & Visi:</strong> Dipimpin <strong>Presiden Soeharto (Bapak Pembangunan Nasional)</strong>. Visi utamanya: Melaksanakan Pancasila & UUD 1945 secara murni dan konsekuen, menciptakan stabilitas politik (anti ribut-ribut/demonstrasi), dan fokus total pada pemulihan ekonomi.</p>
+
+                                <p><strong>Kebijakan Pembangunan Sukses (Trilogi Pembangunan):</strong></p>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li>Menerapkan <strong>REPELITA (Rencana Pembangunan Lima Tahun)</strong> secara terarah.</li>
+                                    <li><strong>Prestasi Pertanian:</strong> Fokus mencukupi perut rakyat. Pemerintah gencar membangun bendungan/irigasi, memberi subsidi pupuk, dan penyuluhan massal kepada petani. Hasilnya spektakuler: Indonesia yang miskin berubah menjadi negara <strong>Swasembada Beras pada 1984</strong> (dapat medali emas dari FAO PBB).</li>
+                                    <li><strong>Bidang Kesehatan & Sosial:</strong> Membangun Puskesmas merata di tiap kecamatan, Posyandu di balai desa, dan sukses besar mengkampanyekan <strong>Program KB (Keluarga Berencana - "Dua Anak Cukup")</strong> untuk menekan ledakan penduduk dan kemiskinan.</li>
+                                    <li><strong>Bidang Pendidikan:</strong> Membuat program <strong>SD Inpres (Instruksi Presiden)</strong> yang membangun puluhan ribu gedung SD di pelosok gunung/pulau terpencil, sukses mengentaskan buta huruf anak-anak desa.</li>
+                                </ul>
+
+                                <p><strong>Kelemahan & Sisi Gelap Otoriter:</strong></p>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><strong>Dwifungsi ABRI:</strong> Tentara tidak cuma jaga batas negara, tapi memegang jabatan sipil (Jenderal jadi Menteri, Gubernur, Bupati, Anggota DPR).</li>
+                                    <li><strong>Demokrasi Semu:</strong> Kebebasan berpendapat dilarang keras. Kritik presiden = makar/ditangkap. Koran yang berani mengkritik akan di-<em>bredel</em> (dicabut izin cetaknya). Pemilu selama 32 tahun selalu dimenangkan mutlak oleh Golkar dengan bantuan aparat.</li>
+                                    <li><strong>Penyakit Birokrasi:</strong> Maraknya praktik <strong>KKN (Korupsi, Kolusi, Nepotisme)</strong> yang dilakukan kroni dan keluarga istana Cendana.</li>
+                                </ul>
+
+                                <div class="bg-green-100 p-4 rounded-xl border-l-4 border-green-700 mt-4 shadow-sm">
+                                    <strong class="text-green-900 block mb-1">Kenapa Orde Baru Runtuh?</strong>
+                                    Fondasi ekonomi Orba ternyata rapuh karena banyak utang luar negeri dan korupsi. Saat badai <strong>Krisis Moneter (Krismon) Asia 1997</strong> menghantam, rupiah hancur lebur (dari Rp2.000 jadi Rp15.000/Dolar AS). Perusahaan bangkrut, PHK massal.
+                                    <br><br>
+                                    Kemarahan memuncak saat 4 mahasiswa Universitas Trisakti tewas ditembak aparat (<strong>Tragedi Trisakti, Mei 1998</strong>). Tragedi ini memicu kerusuhan bernuansa rasial, pembakaran, dan penjarahan mal besar-besaran di Jakarta dan Solo. Gedung DPR/MPR diduduki puluhan ribu mahasiswa. Kehilangan dukungan militer dan menterinya, <strong>Presiden Soeharto akhirnya mengundurkan diri pada 21 Mei 1998</strong>, digantikan B.J. Habibie. Berakhirlah rezim 32 tahun.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. MASA REFORMASI -->
+                        <div class="p-8 lg:p-10 relative z-10 pl-16 bg-blue-50/30">
+                            <div class="absolute left-[21px] top-10 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-md"></div>
+                            <h3 class="text-2xl font-black font-sans text-slate-800 mb-2">5. Masa Reformasi (1998 - Sekarang)</h3>
+                            <div class="content-body text-sm space-y-4">
+                                <p><strong>Fokus Utama (Kunci Jawaban Ujian):</strong> Mencabut akar otoriterisme dan korupsi masa lalu, mewujudkan negara yang demokratis, transparan, supremasi hukum yang adil, dan menjamin hak asasi manusia.</p>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><strong>Amandemen UUD 1945:</strong> Dilakukan perubahan konstitusi untuk membatasi kekuasaan Presiden (maksimal hanya boleh 2 periode / 10 tahun).</li>
+                                    <li><strong>Otonomi Daerah (Desentralisasi):</strong> Pemerintahan tidak lagi dikendalikan penuh dari Jakarta. Setiap Bupati/Gubernur diberi kewenangan mengelola uang (APBD) dan membangun daerahnya masing-masing.</li>
+                                    <li><strong>Penegakan Hukum & Demokrasi:</strong> Militer dikembalikan murni ke barak sebagai alat pertahanan (Dwifungsi dicabut). Pembentukan <strong>KPK (Komisi Pemberantasan Korupsi)</strong>. Rakyat pertama kali bisa memilih Presiden secara langsung pada Pemilu 2004. Kebebasan pers dijamin mutlak.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAB 4: KEKAYAAN SDA INDONESIA -->
+            <section id="bab4" class="scroll-mt-12">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 text-white flex items-center justify-center text-3xl font-black shadow-lg shadow-amber-600/30">4</div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900">Kekayaan SDA & Eksploitasinya</h2>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-full text-xs font-bold text-slate-600 flex items-center gap-1 shadow-sm"><i data-lucide="target" class="w-3 h-3 text-red-500"></i> Target Soal: 9, 23, 25, 31, 32, 33, 41</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 lg:p-10 shadow-lg border border-slate-200 chapter-card content-body">
+                    <p class="mb-4 text-slate-700">Kenapa Indonesia sangat kaya SDA? Karena letak geologisnya berada di jalur <em>Ring of Fire</em> (abu vulkanik menyuburkan tanah & lempeng tektonik mematangkan mineral tambang) dan letak astronomisnya (tropis, hujan sepanjang tahun penyubur hutan).</p>
+
+                    <div class="grid md:grid-cols-2 gap-8 font-sans">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-3 border-b pb-2 text-blue-700">A. Potensi & Pemanfaatan Sektor</h3>
+                            <ul class="space-y-3 text-sm text-slate-600">
+                                <li><strong class="text-emerald-700">Hutan Tropis:</strong> Selain kayu jati/rotan bernilai ekonomi, fungsi ekologis hutan adalah "paru-paru dunia" penyerap karbon, habitat flora fauna langka (endemik), dan penyerap air pencegah banjir bandang.</li>
+                                <li><strong class="text-slate-800">Pertambangan:</strong> 
+                                    <ul class="list-circle pl-5 mt-1 text-xs">
+                                        <li><strong>Nikel</strong> (Sulawesi/Maluku): Bahan baku baterai mobil listrik (EV).</li>
+                                        <li><strong>Batu Bara</strong> (Kalimantan): Bahan bakar utama Pembangkit Listrik Tenaga Uap (PLTU) dan industri semen.</li>
+                                        <li><strong>Emas & Tembaga</strong> (Freeport Papua).</li>
+                                    </ul>
+                                </li>
+                                <li><strong class="text-cyan-700">Kemaritiman/Laut:</strong> Penangkapan ikan tuna/cakalang, budidaya rumput laut, mutiara, dan wisata bahari (terumbu karang Raja Ampat/Bunaken).</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-3 border-b pb-2 text-red-700">B. Dampak Eksploitasi & Pelestarian</h3>
+                            <ul class="space-y-3 text-sm text-slate-600">
+                                <li><strong class="text-red-600">Dampak Negatif Eksploitasi:</strong> 
+                                    Deforestasi (penggundulan hutan) untuk kebun sawit merusak habitat harimau/orangutan dan memicu pemanasan global. Lubang bekas tambang batu bara ditinggalkan berisi air beracun tanpa direklamasi. Nelayan memakai bom/racun potasium menghancurkan terumbu karang secara permanen.
+                                </li>
+                                <li><strong class="text-green-600">Cara Pelestarian (Prinsip Berkelanjutan):</strong>
+                                    <ul class="list-circle pl-5 mt-1 text-xs space-y-1">
+                                        <li><strong>Pembangunan Berkelanjutan:</strong> Menggunakan SDA sekarang dengan bijak agar generasinya cucu kita besok masih kebagian.</li>
+                                        <li><strong>Hutan:</strong> Menerapkan <em>Sistem Tebang Pilih Tanam</em> (hanya potong kayu tua, langsung tanam bibit baru) dan Reboisasi lahan gundul.</li>
+                                        <li><strong>Industri:</strong> Ekoefisiensi (produksi barang dengan sedikit mungkin limbah) dan menerapkan prinsip 3R (Reduce, Reuse, Recycle).</li>
+                                        <li><strong>Konservasi:</strong> Suaka Margasatwa (hewan) dan Cagar Alam (tumbuhan/alam).</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAB 5: NEGARA MAJU -->
+            <section id="bab5" class="scroll-mt-12">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-700 text-white flex items-center justify-center text-3xl font-black shadow-lg shadow-indigo-600/30">5</div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900">Karakteristik Negara Maju</h2>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-full text-xs font-bold text-slate-600 flex items-center gap-1 shadow-sm"><i data-lucide="target" class="w-3 h-3 text-red-500"></i> Target Soal: 10, 21, 22</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-200 chapter-card">
+                    <p class="font-sans text-slate-700 mb-6">Negara dikategorikan maju bukan sekadar karena gedungnya tinggi, tapi dari kualitas hidup warganya (seperti Jepang, Jerman, AS, Singapura).</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans">
+                        <div class="p-6 bg-blue-50/50 rounded-2xl border border-blue-100">
+                            <i data-lucide="briefcase" class="w-8 h-8 text-blue-600 mb-3"></i>
+                            <h4 class="font-bold text-slate-800 mb-2">1. Ciri Ekonomi & Industri</h4>
+                            <p class="text-sm text-slate-600">Pendapatan per kapita sangat tinggi. Kegiatan ekonomi bertumpu pada <strong>sektor Jasa, Manufaktur, dan Industri IT</strong>, bukan jualan bahan mentah alam. Pertaniannya dilakukan dengan teknologi tinggi (mekanisasi) sehingga panen melimpah meski petaninya sedikit.</p>
+                        </div>
+                        <div class="p-6 bg-purple-50/50 rounded-2xl border border-purple-100">
+                            <i data-lucide="user-check" class="w-8 h-8 text-purple-600 mb-3"></i>
+                            <h4 class="font-bold text-slate-800 mb-2">2. Ciri Demografi (Kependudukan)</h4>
+                            <p class="text-sm text-slate-600"><span class="exam-highlight">Angka Pertumbuhan Penduduk sangat rendah</span> (bahkan di Jepang minus, karena warga malas punya banyak anak). Angka Harapan Hidup (umur warga) sangat tinggi/panjang karena fasilitas kesehatan canggih dan asuransi medis terjamin. Pengangguran rendah.</p>
+                        </div>
+                        <div class="p-6 bg-emerald-50/50 rounded-2xl border border-emerald-100">
+                            <i data-lucide="microchip" class="w-8 h-8 text-emerald-600 mb-3"></i>
+                            <h4 class="font-bold text-slate-800 mb-2">3. Ciri Pendidikan & IPTEK</h4>
+                            <p class="text-sm text-slate-600">Tingkat buta huruf 0%. Pendidikan tinggi sangat merata. Sangat mengandalkan penelitian/riset (R&D) untuk menciptakan inovasi dan menjual teknologi paten (seperti mesin pesawat, software, semikonduktor chip, obat farmasi).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAB 6: KONFLIK & INTEGRASI SOSIAL -->
+            <section id="bab6" class="scroll-mt-12">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-pink-700 text-white flex items-center justify-center text-3xl font-black shadow-lg shadow-pink-600/30">6</div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900">Konflik & Integrasi Sosial</h2>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-full text-xs font-bold text-slate-600 flex items-center gap-1 shadow-sm"><i data-lucide="target" class="w-3 h-3 text-red-500"></i> Target Soal: 13, 24</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 lg:p-10 shadow-lg border border-slate-200 chapter-card content-body">
+                    <div class="grid md:grid-cols-2 gap-10 font-sans">
+                        <!-- KONFLIK -->
+                        <div class="bg-red-50/40 p-6 rounded-2xl border border-red-100">
+                            <h3 class="text-xl font-bold text-red-800 mb-4 flex items-center gap-2"><i data-lucide="swords" class="w-6 h-6"></i> Analisis Konflik</h3>
+                            <p class="text-sm text-slate-700 mb-3">Konflik terjadi karena benturan kepentingan ekonomi/politik, perbedaan budaya rasial, atau karena perubahan sosial yang terlalu cepat sehingga masyarakat kaget (<em>Culture Shock</em>).</p>
+                            
+                            <strong class="text-sm text-slate-800 block mb-2 mt-4">Cara Penyelesaian Konflik (Akomodasi):</strong>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li><span class="font-bold text-blue-700">Kompromi:</span> Kedua kubu sama-sama mengurangi tuntutannya agar mencapai jalan tengah (win-win).</li>
+                                <li><span class="font-bold text-blue-700">Mediasi:</span> Dibantu Pihak Ke-3 (netral) yang <strong>TIDAK BERHAK</strong> memutuskan, hanya bertugas menasihati. Keputusan damai tetap di tangan yang bertikai.</li>
+                                <li><span class="font-bold text-blue-700">Arbitrase:</span> Dibantu Pihak Ke-3 yang punya kedudukan lebih tinggi dan <span class="exam-highlight">BERHAK MEMUTUSKAN</span> penyelesaian yang mengikat (Contoh: Hakim di pengadilan, Guru BK melerai siswa).</li>
+                                <li><span class="font-bold text-blue-700">Koersi:</span> Memaksa penyelesaian dengan ancaman fisik/hukum (Contoh: Polisi menembakkan gas air mata membubarkan tawuran massal).</li>
+                            </ul>
+                        </div>
+
+                        <!-- INTEGRASI -->
+                        <div class="bg-emerald-50/40 p-6 rounded-2xl border border-emerald-100">
+                            <h3 class="text-xl font-bold text-emerald-800 mb-4 flex items-center gap-2"><i data-lucide="handshake" class="w-6 h-6"></i> Integrasi Sosial</h3>
+                            <p class="text-sm text-slate-700 mb-3">Integrasi adalah bersatunya berbagai elemen bangsa (suku/agama/ras) menjadi satu kesatuan utuh yang rukun (Bhinneka Tunggal Ika).</p>
+                            
+                            <strong class="text-sm text-slate-800 block mb-2 mt-4">Faktor Pendorong Integrasi yang Kuat:</strong>
+                            <ul class="space-y-3 text-sm text-slate-600">
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 shrink-0"></i> <span>Sikap <strong>Toleransi</strong> dan menghargai perbedaan.</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 shrink-0"></i> <span>Adanya <span class="exam-highlight">Musuh Bersama dari Luar</span>. Kelompok yang tadinya musuhan di dalam negeri akan otomatis bersatu demi melawan invasi negara lain.</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 shrink-0"></i> <span><strong>Amalgamasi (Perkawinan Campuran):</strong> Perkawinan beda suku/budaya meleburkan sekat kebencian dan menyatukan 2 keluarga besar.</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 shrink-0"></i> <span><strong>Pemerataan Ekonomi:</strong> Pembangunan tidak hanya terpusat di satu pulau (Jawa), untuk mencegah kecemburuan sosial wilayah lain (Papua/Kalimantan).</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAB 7: LETAK GEOGRAFIS -->
+            <section id="bab7" class="scroll-mt-12">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-500 text-white flex items-center justify-center text-3xl font-black shadow-lg shadow-cyan-600/30">7</div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900">Analisis Letak Geografis Indonesia</h2>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-full text-xs font-bold text-slate-600 flex items-center gap-1 shadow-sm"><i data-lucide="target" class="w-3 h-3 text-red-500"></i> Target Soal: 14, 28, 29, 30</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-200 chapter-card">
+                    <p class="font-sans text-slate-700 mb-6 text-center text-lg bg-cyan-50 p-4 rounded-xl border border-cyan-100">
+                        Secara geografis, Indonesia berada di <span class="exam-highlight text-black">Posisi Silang (Cross Position)</span>:<br>
+                        Diapit <strong>Benua Asia & Australia</strong> serta <strong>Samudra Pasifik & Hindia</strong>.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans">
+                        <div class="p-5 border border-slate-200 rounded-xl bg-slate-50">
+                            <h4 class="font-bold text-slate-800 text-lg mb-3">A. Keuntungan Ekonomi</h4>
+                            <p class="text-sm text-slate-600 mb-3">Indonesia dilalui <strong>ALKI (Alur Laut Kepulauan Indonesia)</strong> yang menjadi jalan pintas pelayaran kargo logistik dunia. Ini membuat pelabuhan transit kita ramai, devisa negara masuk, dan sektor pariwisata laut mudah berkembang.</p>
+                        </div>
+                        <div class="p-5 border border-slate-200 rounded-xl bg-slate-50">
+                            <h4 class="font-bold text-slate-800 text-lg mb-3">B. Dampak Sosial Budaya</h4>
+                            <p class="text-sm text-slate-600 mb-3"><strong>Positif:</strong> Menjadi titik kumpul bangsa-bangsa sejak zaman kuno, sehingga terjadi asimilasi budaya dan agama yang memperkaya keberagaman kita.<br><br><strong>Negatif:</strong> Karena terlalu terbuka, budaya asing yang buruk (narkoba, pergaulan bebas, *westernisasi*) sangat mudah masuk dan merusak moral pemuda.</p>
+                        </div>
+                        <div class="p-5 border border-slate-200 rounded-xl bg-slate-50">
+                            <h4 class="font-bold text-slate-800 text-lg mb-3">C. Iklim Muson (Cuaca)</h4>
+                            <p class="text-sm text-slate-600">Posisi diapit benua ini menciptakan angin Muson yang berganti arah tiap 6 bulan:<br>
+                            - <span class="text-blue-600 font-bold">Muson Barat (Okt-Apr):</span> Angin niup dari Asia ke Australia melewati samudra luas. Membawa uap air lebat 👉 <strong>Musim Hujan</strong>.<br>
+                            - <span class="text-amber-600 font-bold">Muson Timur (Apr-Okt):</span> Angin niup dari gurun kering Australia ke Asia. Kurang uap air 👉 <strong>Musim Kemarau</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAB 8: SDGs (URAIAN PALING LENGKAP) -->
+            <section id="bab8" class="scroll-mt-12">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-800 to-indigo-950 text-white flex items-center justify-center text-3xl font-black shadow-lg shadow-indigo-900/40 transform scale-110">8</div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900">Uraian Detail 17 Tujuan SDGs</h2>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-3 py-1 bg-indigo-100 border border-indigo-200 rounded-full text-xs font-bold text-indigo-800 flex items-center gap-1 shadow-sm"><i data-lucide="target" class="w-3 h-3 text-indigo-800"></i> Target Soal: 15, 16</span>
+                            <span class="px-3 py-1 bg-yellow-100 border border-yellow-200 rounded-full text-xs font-bold text-yellow-700 flex items-center gap-1 shadow-sm"><i data-lucide="star" class="w-3 h-3 text-yellow-500 fill-current"></i> Porsi Uraian Terbesar</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-900 text-white rounded-3xl p-8 lg:p-12 shadow-2xl relative overflow-hidden chapter-card">
+                    <!-- Decorative background element -->
+                    <div class="absolute -right-20 -top-20 opacity-5 pointer-events-none">
+                        <i data-lucide="globe-2" class="w-96 h-96 text-white"></i>
+                    </div>
+                    
+                    <div class="relative z-10 font-sans">
+                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 mb-8">
+                            <p class="text-lg leading-relaxed text-slate-200">
+                                <strong>Sustainable Development Goals (SDGs)</strong> atau Tujuan Pembangunan Berkelanjutan adalah 17 agenda global yang disepakati PBB pada tahun 2015 dengan target tuntas di 2030. Agenda ini dibuat untuk mengakhiri kemiskinan, menyelamatkan bumi, dan memastikan perdamaian bagi semua umat manusia.
+                            </p>
+                            <p class="text-xl font-black text-yellow-400 mt-4 text-center">
+                                Prinsip Utama: "NO ONE LEFT BEHIND" <br><span class="text-base font-normal text-slate-300">(Tidak boleh ada satu kelompok manusia pun yang tertinggal dalam pembangunan)</span>
+                            </p>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-white mb-6 border-b border-white/20 pb-2">Kupas Tuntas 17 Poin (Beserta Contoh di Indonesia)</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+                            <!-- 1-4 -->
+                            <div class="bg-gradient-to-r from-[#E5243B] to-[#b31c2e] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">1. No Poverty</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Menghapus segala bentuk kemiskinan ekstrem di seluruh dunia.<br><strong>Contoh Program RI:</strong> Bantuan Langsung Tunai (BLT), Program Keluarga Harapan (PKH) untuk ibu-ibu prasejahtera, dan bantuan modal UMKM PNM Mekaar.</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-[#DDA63A] to-[#ad822c] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">2. Zero Hunger</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Mengakhiri kelaparan, mencapai ketahanan pangan, dan perbaikan gizi.<br><strong>Contoh Program RI:</strong> Pemberantasan <span class="exam-highlight text-black">Stunting</span> (balita gagal tumbuh karena kurang gizi di 1000 hari pertama), makan siang gratis anak sekolah, dan subsidi pupuk petani.</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-[#4C9F38] to-[#377528] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">3. Good Health & Well-being</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Menjamin kehidupan yang sehat untuk semua usia (menekan angka kematian ibu melahirkan, memberantas TBC/Malaria).<br><strong>Contoh Program RI:</strong> Jaminan Kesehatan Nasional (BPJS Kesehatan & KIS) agar orang miskin bisa berobat RS gratis, dan vaksinasi massal.</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-[#C5192D] to-[#981322] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">4. Quality Education</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Memastikan pendidikan inklusif dan merata, tidak ada anak yang putus sekolah karena biaya.<br><strong>Contoh Program RI:</strong> Dana BOS (Bantuan Operasional Sekolah), Wajib Belajar 12 Tahun, Kartu Indonesia Pintar (KIP) hingga tingkat sarjana, dan Kurikulum Merdeka.</p>
+                            </div>
+
+                            <!-- 5-8 -->
+                            <div class="bg-gradient-to-r from-[#FF3A21] to-[#cc2d1a] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">5. Gender Equality</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Mencapai kesetaraan pria-wanita dan memberdayakan perempuan (Stop KDRT & nikah dini).<br><strong>Contoh Program RI:</strong> Undang-Undang TPKS (Tindak Pidana Kekerasan Seksual), dan kewajiban kuota 30% perempuan dalam pencalonan anggota DPR.</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-[#26BDE2] to-[#1c92af] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">6. Clean Water & Sanitation</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Menjamin akses universal air bersih minum dan sanitasi yang layak bagi semua.<br><strong>Contoh Program RI:</strong> Membangun sumur bor di daerah kering (NTT), Pamsimas, dan gerakan 100% Stop BABS (Buang Air Besar Sembarangan) di sungai.</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-[#FCC30B] to-[#c69a08] p-5 rounded-xl shadow-md text-slate-900 border border-black/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">7. Affordable & Clean Energy</h4>
+                                <p class="text-slate-900/90"><strong>Misi:</strong> Mengganti energi kotor/fosil (batu bara/minyak) dengan energi terbarukan yang ramah lingkungan.<br><strong>Contoh Program RI:</strong> Membangun PLTS (Tenaga Surya) terapung di Waduk Cirata, Geothermal, PLTB (Angin) di Sidrap, dan subsidi listrik untuk warga tak mampu.</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-[#A21942] to-[#7c1332] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">8. Decent Work & Economic Growth</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Menciptakan pekerjaan layak, memberantas pekerja anak/perbudakan, dan mendorong ekonomi.<br><strong>Contoh Program RI:</strong> Program Kartu Prakerja (memberi skill untuk lulusan nganggur), penetapan UMR yang manusiawi, BPJS Ketenagakerjaan.</p>
+                            </div>
+
+                            <!-- 9-12 -->
+                            <div class="bg-gradient-to-r from-[#FD6925] to-[#c6521d] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">9. Industry, Innovation & Infrastructure</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Membangun infrastruktur tangguh untuk mempermudah distribusi barang dan inovasi teknologi pabrik.<br><strong>Contoh Program RI:</strong> Pembangunan massif Jalan Tol Trans Jawa & Sumatera, pelabuhan, bandara baru, dan satelit internet satria (Palapa Ring).</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-[#DD1367] to-[#aa0f4f] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">10. Reduced Inequalities</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Mengurangi ketimpangan (jurang si kaya vs miskin, atau ketimpangan antar daerah).<br><strong>Contoh Program RI:</strong> Pembangunan tidak lagi Jawa-Sentris tapi Indonesia-Sentris (fokus membangun Papua & Maluku), program BBM 1 Harga agar warga Papua beli bensin sama murahnya.</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-[#FD9D24] to-[#c67a1b] p-5 rounded-xl shadow-md text-slate-900 border border-black/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">11. Sustainable Cities</h4>
+                                <p class="text-slate-900/90"><strong>Misi:</strong> Menjadikan kota lebih inklusif, aman dari banjir, tidak macet, dan punya ruang terbuka.<br><strong>Contoh Program RI:</strong> Bedah rumah kawasan kumuh (slum area), pembangunan transportasi massal terintegrasi listrik (MRT, LRT, KRL Jakarta), dan memperbanyak taman kota (RTH).</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-[#BF8B2E] to-[#926a23] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">12. Responsible Consumption</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Menjamin pola produksi pabrik dan gaya konsumsi masyarakat yang tidak merusak bumi.<br><strong>Contoh Program RI:</strong> Kampanye habisi makanan di piring (stop <em>Food Waste</em>), larangan kantong plastik kresek sekali pakai di supermarket (wajib bawa <em>tote bag</em>), wajib Amdal pabrik.</p>
+                            </div>
+
+                            <!-- 13-16 -->
+                            <div class="bg-gradient-to-r from-[#3F7E44] to-[#2f5e33] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">13. Climate Action</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Mengambil tindakan darurat memerangi perubahan iklim ekstrem (Global Warming).<br><strong>Contoh Program RI:</strong> Berkomitmen memangkas emisi gas karbon (Net Zero Emission 2060), mensubsidi pembelian motor listrik darurat asap, pencegahan Karhutla (Kebakaran Hutan).</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-[#0A97D9] to-[#0873a5] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">14. Life Below Water</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Melestarikan samudra, laut, dan sumber daya maritim dari kehancuran plastik & racun.<br><strong>Contoh Program RI:</strong> Menindak tegas penangkapan ikan ilegal (*Illegal Fishing*) / penenggelaman kapal asing, melarang penggunaan Pukat Harimau & bom ikan, pembersihan sampah laut.</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-[#56C02B] to-[#409220] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">15. Life on Land</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Melindungi, memulihkan ekosistem darat, menghentikan penggundulan hutan, dan hilangnya satwa langka.<br><strong>Contoh Program RI:</strong> Program reboisasi lahan kritis, moratorium (penghentian) izin buka lahan sawit baru di hutan lindung primer, perlindungan badak & harimau.</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-[#00689D] to-[#004e76] p-5 rounded-xl shadow-md text-white border border-white/10 hover:scale-105 transition">
+                                <h4 class="font-bold text-lg mb-1 flex items-center gap-2">16. Peace, Justice & Strong Institutions</h4>
+                                <p class="text-white/90"><strong>Misi:</strong> Membangun masyarakat damai, bebas perang, bebas korupsi, dan punya lembaga hukum yang adil (tidak tumpul ke atas).<br><strong>Contoh Program RI:</strong> Penguatan institusi KPK, reformasi birokrasi pemerintahan menjadi berbasis elektronik (E-Government) agar transparan dan memotong pungli.</p>
+                            </div>
+
+                            <!-- 17 Full width -->
+                            <div class="bg-gradient-to-r from-[#19486A] to-[#123650] p-6 rounded-xl shadow-md text-white border border-white/10 md:col-span-2 hover:scale-[1.02] transition relative overflow-hidden text-center">
+                                <h4 class="font-black text-xl mb-2 flex items-center justify-center gap-2"><i data-lucide="handshake" class="w-6 h-6 text-yellow-400"></i> 17. Partnerships for the Goals</h4>
+                                <p class="text-white/90 text-sm max-w-2xl mx-auto"><strong>Misi Puncak:</strong> Negara-negara di dunia harus saling tolong menolong. Tidak mungkin 16 masalah di atas bisa diselesaikan negara miskin sendirian. <br><br><strong>Aksi Nyata:</strong> Negara-negara maju (Eropa/Amerika/Jepang) wajib mentransfer teknologinya, memberi bantuan keringanan utang luar negeri, dan berinvestasi proyek hijau di negara-negara berkembang (seperti Indonesia & Afrika) agar target 2030 tercapai bersama-sama.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAB 9: GLOBALISASI -->
+            <section id="bab9" class="scroll-mt-12">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-violet-700 text-white flex items-center justify-center text-3xl font-black shadow-lg shadow-violet-600/30">9</div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900">Analisis Dampak Globalisasi</h2>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-full text-xs font-bold text-slate-600 flex items-center gap-1 shadow-sm"><i data-lucide="target" class="w-3 h-3 text-red-500"></i> Target Soal: 17, 44</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-200 chapter-card">
+                    <p class="font-sans text-slate-700 mb-6">Globalisasi membuat dunia menjadi seperti "Desa Global" tanpa batas wilayah (*borderless*) akibat kemajuan telekomunikasi, internet, dan transportasi cepat.</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 font-sans">
+                        <div class="bg-green-50 p-6 rounded-2xl border border-green-100">
+                            <h3 class="text-lg font-bold text-green-800 mb-3 flex items-center gap-2"><i data-lucide="thumbs-up"></i> Dampak Positif</h3>
+                            <ul class="list-disc pl-5 text-sm text-slate-700 space-y-2">
+                                <li><strong>Ekonomi:</strong> Akses pasar internasional terbuka lebar. Produk lokal (Batik, Kopi, Indomie) bisa laku di luar negeri. Masuknya investasi asing buka pabrik di sini = menekan pengangguran.</li>
+                                <li><strong>Sosial & IPTEK:</strong> Mudahnya transfer ilmu pengetahuan. Kita bisa meniru <strong>Etos Kerja</strong> bangsa maju (disiplin waktu orang Jepang/Jerman). Mobilitas tinggi, bisa sekolah ke luar negeri dengan mudah.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-red-50 p-6 rounded-2xl border border-red-100">
+                            <h3 class="text-lg font-bold text-red-800 mb-3 flex items-center gap-2"><i data-lucide="thumbs-down"></i> Dampak Negatif (Istilah Ujian)</h3>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li><strong class="text-red-700">Westernisasi:</strong> Meniru gaya kebarat-baratan 100% tanpa disaring (pakaian terbuka, mabuk, pergaulan bebas).</li>
+                                <li><strong class="text-red-700">Konsumerisme:</strong> Gaya hidup boros, gila belanja barang impor/bermerek yang sebenarnya tidak terlalu dibutuhkan demi mengejar gengsi sosial (FOMO/Flexing).</li>
+                                <li><strong class="text-red-700">Hedonisme:</strong> Pandangan hidup yang menganggap bahwa "kesenangan/kenikmatan duniawi" (pesta, dugem) adalah tujuan utama hidup.</li>
+                                <li><strong class="text-red-700">Individualisme:</strong> Semakin asik dengan gadget/dunia maya, sehingga cuek dengan tetangga sebelah, melunturkan budaya gotong royong asli Pancasila.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- BAB 10: SDM & IPM -->
+             <section id="bab10" class="scroll-mt-12">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-600 to-rose-600 text-white flex items-center justify-center text-3xl font-black shadow-lg shadow-pink-600/30">10</div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900">Kualitas SDM & Indikator IPM</h2>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-full text-xs font-bold text-slate-600 flex items-center gap-1 shadow-sm"><i data-lucide="target" class="w-3 h-3 text-red-500"></i> Target Soal: 34, 35, 36, 37, 38</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 lg:p-10 shadow-lg border border-slate-200 chapter-card">
+                    <p class="font-sans text-slate-700 mb-6 text-lg">Suatu negara dinilai maju atau miskin TIDAK DARI jumlah penduduknya (kuantitas), tapi dari <strong>Kualitas Sumber Daya Manusia (SDM)</strong>. Alat ukur resminya dari PBB adalah <strong>IPM (Indeks Pembangunan Manusia)</strong> atau <em>HDI (Human Development Index)</em>.</p>
+
+                    <h3 class="text-xl font-bold font-sans text-slate-800 mb-5 border-b pb-2">3 Komponen Mutlak Penentu IPM/Kualitas SDM</h3>
+                    <div class="grid md:grid-cols-3 gap-6 font-sans">
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden hover:border-blue-500 transition-colors">
+                            <div class="absolute top-0 right-0 p-4 opacity-10"><i data-lucide="book-open" class="w-16 h-16"></i></div>
+                            <h4 class="font-bold text-blue-700 text-lg mb-2">1. Pendidikan</h4>
+                            <p class="text-sm text-slate-600 mb-3">Orang yang bodoh tidak akan bisa membuat inovasi dan mudah dijajah ekonomi. Diukur dari:<br>👉 <strong>Angka Melek Huruf</strong> (bisa baca tulis).<br>👉 <strong>Rata-rata Lama Sekolah</strong>.</p>
+                            <p class="text-xs text-slate-500 font-bold bg-blue-100 p-2 rounded">Upaya: Wajib belajar 12 tahun, Dana BOS, Beasiswa LPDP.</p>
+                        </div>
+                        
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden hover:border-emerald-500 transition-colors">
+                            <div class="absolute top-0 right-0 p-4 opacity-10"><i data-lucide="heart" class="w-16 h-16"></i></div>
+                            <h4 class="font-bold text-emerald-700 text-lg mb-2">2. Kesehatan</h4>
+                            <p class="text-sm text-slate-600 mb-3">Orang sakit-sakitan tidak bisa bekerja produktif walau dia pintar. Diukur dari:<br>👉 <strong>Angka Harapan Hidup</strong>.<br>👉 <strong>Menekan Angka Kematian Bayi & Ibu Melahirkan</strong>.</p>
+                            <p class="text-xs text-slate-500 font-bold bg-emerald-100 p-2 rounded">Upaya: BPJS Kesehatan gratis, Pemberantasan Stunting, imunisasi.</p>
+                        </div>
+
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden hover:border-amber-500 transition-colors">
+                            <div class="absolute top-0 right-0 p-4 opacity-10"><i data-lucide="briefcase" class="w-16 h-16"></i></div>
+                            <h4 class="font-bold text-amber-700 text-lg mb-2">3. Ekonomi (Standar Hidup)</h4>
+                            <p class="text-sm text-slate-600 mb-3">Kesejahteraan materiil agar bisa membeli gizi yang baik dan akses pendidikan yang layak. Diukur dari:<br>👉 <strong>Pendapatan Per Kapita</strong> (Gaji rata-rata penduduk setahun).<br>👉 <strong>Daya Beli Masyarakat (Purchasing Power)</strong>.</p>
+                            <p class="text-xs text-slate-500 font-bold bg-amber-100 p-2 rounded">Upaya: Pelatihan BLK (Balai Latihan Kerja), kredit UMKM KUR.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAB 11: LEMBAGA SOSIAL -->
+            <section id="bab11" class="scroll-mt-12">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-fuchsia-800 text-white flex items-center justify-center text-3xl font-black shadow-lg shadow-fuchsia-600/30">11</div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900">Lembaga Sosial & Peranannya</h2>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-full text-xs font-bold text-slate-600 flex items-center gap-1 shadow-sm"><i data-lucide="target" class="w-3 h-3 text-red-500"></i> Target Soal: 39, 40, 42</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 lg:p-10 shadow-lg border border-slate-200 chapter-card">
+                    <div class="font-sans mb-8 bg-fuchsia-50 p-6 rounded-2xl border border-fuchsia-100">
+                        <h3 class="text-xl font-bold text-fuchsia-900 mb-2">A. Apa itu Lembaga Sosial?</h3>
+                        <p class="text-fuchsia-800 text-sm">Hati-hati, Lembaga Sosial <strong>BUKAN merujuk pada gedung/bangunan fisiknya</strong>. Lembaga Sosial adalah <strong>Sistem Norma (Seperangkat Aturan/Nilai Khusus)</strong> yang diakui masyarakat untuk memenuhi kebutuhan hidup pokok, menjaga ketertiban (*Social Control*), dan sifatnya kekal turun-temurun.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 font-sans">
+                        <!-- Peran thd SDA -->
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2 flex items-center gap-2"><i data-lucide="leaf" class="text-green-600"></i> B. Peran Lembaga Terhadap Alam (SDA)</h3>
+                            <ul class="space-y-4 text-sm text-slate-700">
+                                <li class="bg-slate-50 p-3 rounded-lg border border-slate-100"><strong class="text-blue-700">Keluarga:</strong> Menjadi wadah "Sosialisasi Primer". Orangtua membiasakan anak hal dasar seperti mematikan keran air setelah mandi atau membuang sampah pada tempatnya.</li>
+                                <li class="bg-slate-50 p-3 rounded-lg border border-slate-100"><strong class="text-blue-700">Agama:</strong> Memberikan doktrin iman bahwa merusak bumi ciptaan Tuhan adalah sebuah dosa, dan menjaga kebersihan adalah sebagian dari iman.</li>
+                                <li class="bg-slate-50 p-3 rounded-lg border border-slate-100"><strong class="text-blue-700">Ekonomi:</strong> Menerapkan AMDAL yang ketat dan efisiensi produksi agar limbah pabrik tidak meracuni sungai nelayan.</li>
+                                <li class="bg-slate-50 p-3 rounded-lg border border-slate-100"><strong class="text-blue-700">Politik (Pemerintah/Hukum):</strong> Polisi hutan menangkap para pembalak liar, serta pengadilan memberi hukuman penjara/denda miliaran bagi bos perusahaan yang membakar lahan hutan untuk kelapa sawit.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Peran thd SDM -->
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2 flex items-center gap-2"><i data-lucide="users" class="text-orange-600"></i> C. Fungsi Lembaga Pengelolaan Manusia (SDM)</h3>
+                            <ul class="space-y-4 text-sm text-slate-700">
+                                <li class="bg-slate-50 p-3 rounded-lg border border-slate-100"><strong class="text-purple-700">Pendidikan:</strong> Ini lembaga kunci! Mengubah individu yang awam menjadi SDM ahli teknologi, terampil, kritis, dan siap diserap dunia kerja modern.</li>
+                                <li class="bg-slate-50 p-3 rounded-lg border border-slate-100"><strong class="text-purple-700">Agama:</strong> Membentuk "Mentalitas & Karakter" SDM agar jujur, amanah, antikorupsi, dan menganggap bekerja keras adalah bentuk ibadah. SDM pintar tapi tidak punya agama seringkali jadi koruptor perusak negara.</li>
+                                <li class="bg-slate-50 p-3 rounded-lg border border-slate-100"><strong class="text-purple-700">Keluarga:</strong> Membentuk fondasi afeksi (kasih sayang) dan memberikan asupan gizi yang baik di masa balita (mencegah Stunting) agar otak anak berkembang maksimal.</li>
+                                <li class="bg-slate-50 p-3 rounded-lg border border-slate-100"><strong class="text-purple-700">Ekonomi:</strong> Menyerap jutaan pencari kerja lewat lapangan usaha, memberikan gaji rutin, serta menyediakan sarana <em>training</em> (pelatihan) untuk meningkatkan keahlian karyawan di kantor.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAB 12 & 13 (Modernisasi & Kerjasama) -->
+            <div class="grid md:grid-cols-2 gap-8 pb-10">
+                <!-- BAB 12 -->
+                <section id="bab12" class="scroll-mt-12">
+                    <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-200 chapter-card h-full">
+                        <div class="flex items-center gap-3 mb-6 border-b pb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-600 to-cyan-800 text-white flex items-center justify-center text-xl font-black shadow-md">12</div>
+                            <div>
+                                <h2 class="text-xl font-extrabold text-slate-900">Modernisasi Pendidikan</h2>
+                                <span class="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded text-[10px] font-bold text-slate-500 mt-1 inline-block">Target Soal: 43</span>
+                            </div>
+                        </div>
+                        <div class="font-sans text-sm text-slate-700 space-y-4">
+                            <p><strong>Definisi:</strong> Transformasi sistem pendidikan tradisional (papan tulis kapur, tatap muka fisik murni) menjadi sistem modern berbasis Teknologi Informasi dan Komunikasi (TIK).</p>
+                            <p><strong class="text-slate-900">Bentuk Nyata:</strong> Penggunaan LMS (Google Classroom), ujian CBT (Computer Based Test) memangkas kertas, E-Library (perpustakaan PDF online), dan kelas jarak jauh (*Zoom/E-Learning*).</p>
+                            <div class="bg-cyan-50 p-4 rounded-xl border border-cyan-100">
+                                <strong class="text-green-700 block mb-1">Dampak Positif:</strong> Akses ilmu tak terbatas ruang dan waktu. Visualisasi materi (seperti anatomi tubuh/tata surya) jadi sangat jelas lewat simulasi 3D.
+                                <br><br>
+                                <strong class="text-red-700 block mb-1">Dampak Negatif:</strong> <strong>Kesenjangan Digital (*Digital Divide*)</strong> bagi anak miskin/pelosok yang tak punya sinyal. Rawan mencontek instan (mental *copy-paste* dari AI/Google tanpa dicerna), dan distraksi belajar karena godaan *game/social media* di gadget yang sama.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BAB 13 -->
+                <section id="bab13" class="scroll-mt-12">
+                    <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-200 chapter-card h-full">
+                        <div class="flex items-center gap-3 mb-6 border-b pb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 text-white flex items-center justify-center text-xl font-black shadow-md">13</div>
+                            <div>
+                                <h2 class="text-xl font-extrabold text-slate-900">Kerjasama Antarnegara</h2>
+                                <span class="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded text-[10px] font-bold text-slate-500 mt-1 inline-block">Target Soal: 45</span>
+                            </div>
+                        </div>
+                        <div class="font-sans text-sm text-slate-700 space-y-4">
+                            <p>Tidak ada satupun negara di dunia (termasuk Amerika) yang bisa hidup sendirian memenuhi seluruh kebutuhan warganya. Karena itu mutlak diperlukan kerja sama.</p>
+                            
+                            <strong class="text-slate-900 block mb-1">Tiga Bentuk Kerja Sama (Penting!):</strong>
+                            <ul class="list-disc pl-5 space-y-2 mb-4 bg-orange-50 p-4 rounded-xl border border-orange-100">
+                                <li><strong class="text-orange-900">Bilateral:</strong> Hanya melibatkan DUA negara secara spesifik. (Contoh: MoU RI dan Arab Saudi kuota haji, Perdagangan RI dan Jepang).</li>
+                                <li><strong class="text-orange-900">Regional:</strong> Melibatkan banyak negara tapi masih dalam SATU KAWASAN Geografis/benua yang sama. (Contoh: <strong>ASEAN</strong> di Asia Tenggara, <strong>Uni Eropa/EU</strong> di benua Eropa, <strong>APEC</strong> di kawasan lingkar pasifik).</li>
+                                <li><strong class="text-orange-900">Multilateral:</strong> Melibatkan puluhan/ratusan negara sedunia TANPA memandang batas kawasan/benua geografis. (Contoh: <strong>PBB/UN</strong>, <strong>WTO</strong> urusan perdagangan dunia, <strong>WHO</strong> urusan kesehatan, <strong>IMF/Bank Dunia</strong> urusan uang).</li>
+                            </ul>
+                            <p><strong>Manfaat utama bagi Indonesia:</strong> Memperluas pasar ekspor untuk dapat devisa, menjaga pertahanan geopolitik (agar tidak diserang musuh karena banyak kawan sekutu), dan mendapat dana pinjaman/transfer teknologi pabrik.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+        
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Interactivity
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebarOverlay.classList.remove('opacity-100');
+                setTimeout(() => sidebarOverlay.classList.add('hidden'), 300);
+            } else {
+                sidebarOverlay.classList.remove('hidden');
+                setTimeout(() => sidebarOverlay.classList.add('opacity-100'), 10);
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if(window.innerWidth < 1024) toggleSidebar();
+            });
+        });
+
+        // Sticky Active Navigation
+        const mainScroll = document.querySelector("main");
+        const sections = document.querySelectorAll("section[id]");
+
+        mainScroll.addEventListener("scroll", () => {
+            let scrollY = mainScroll.scrollTop;
+            sections.forEach(current => {
+                const sectionHeight = current.offsetHeight;
+                const sectionTop = current.offsetTop - 200; // Offset for better triggering
+                const sectionId = current.getAttribute("id");
+                const navLink = document.querySelector(".nav-link[href*=" + sectionId + "]");
+                
+                if(navLink && scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
+                    // Remove active from all
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove("bg-slate-800", "text-white", "border-l-4", "border-blue-500");
+                        link.querySelector('span').classList.remove("bg-blue-600", "text-white");
+                        link.querySelector('span').classList.add("bg-slate-800", "text-blue-400");
+                    });
+                    // Add to current
+                    navLink.classList.add("bg-slate-800", "text-white", "border-l-4", "border-blue-500");
+                    navLink.querySelector('span').classList.remove("bg-slate-800", "text-blue-400");
+                    navLink.querySelector('span').classList.add("bg-blue-600", "text-white");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
